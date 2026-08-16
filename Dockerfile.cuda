@@ -88,7 +88,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     else \
         RESOLVED_SAGEATTN2_VERSION="${SAGEATTN2_VERSION}"; \
     fi \
-    && pip install -U "https://github.com/jimlee2048/SageAttention/releases/download/${RESOLVED_SAGEATTN2_VERSION}/sageattention-${RESOLVED_SAGEATTN2_VERSION#v}+cu130torch2.11-cp39-abi3-linux_x86_64.whl"
+    && pip install -U "https://github.com/jimlee2048/SageAttention/releases/download/${RESOLVED_SAGEATTN2_VERSION}/sageattention-${RESOLVED_SAGEATTN2_VERSION#v}+cu130torch2.11-cp313-cp313-linux_x86_64.whl"
 
 # install sageattn3
 RUN --mount=type=cache,target=/root/.cache/pip \
