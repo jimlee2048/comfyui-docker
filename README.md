@@ -1,17 +1,28 @@
 # ComfyUI Docker Image
 
-## End of life
+> [!IMPORTANT]
+>
+> **This project has reached its end of life and is no longer maintained.**
+>
+> - Automated image builds have been discontinued.
+> - No further releases, bug fixes, or security updates are planned.
+> - Existing images remain available on [Docker Hub](https://hub.docker.com/r/jimlee2048/comfyui-docker), but the `latest` and `nightly` tags will no longer be updated.
 
-- **Maintenance has ended.** Automated builds, bug fixes, and security updates have stopped.
-- **Existing images remain available** on [Docker Hub](https://hub.docker.com/r/jimlee2048/comfyui-docker). The `latest` and `nightly` tags are frozen.
+## Build your own ComfyUI image
 
-### Build your own image
+As the ComfyUI ecosystem evolves, a single prebuilt image can hardly meet everyone's needs.
 
-Use [ComfyUI Docker Helper](https://github.com/jimlee2048/comfyui-docker-helper) (`cdh`) to build a CUDA image with your choice of ComfyUI version, dependencies, and custom nodes.
+I've shifted my focus to [**ComfyUI Docker Helper**](https://github.com/jimlee2048/comfyui-docker-helper) (`cdh`), a tool I developed to make building customized ComfyUI Docker images easier.
 
-**Quick start** · [English](https://github.com/jimlee2048/comfyui-docker-helper#quick-start) · [简体中文](https://github.com/jimlee2048/comfyui-docker-helper/blob/main/README.zh-CN.md#快速开始)
+- Choose your own ComfyUI and PyTorch versions.
+- Customize Python packages, custom nodes, and model downloads.
+- Lock dependency versions for more reproducible builds.
 
-`cdh` is in early development and uses a different configuration format. Back up your data and test the new image before switching.
+**Get started** · [English](https://github.com/jimlee2048/comfyui-docker-helper#quick-start) · [简体中文](https://github.com/jimlee2048/comfyui-docker-helper/blob/main/README.zh-CN.md#快速开始)
+
+Please note that `cdh` is still in early development and uses a different configuration format. Existing configurations will need to be adapted.
+
+Thank you to everyone who has used and supported this project!
 
 ---
 
