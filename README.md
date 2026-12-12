@@ -1,111 +1,85 @@
 # ComfyUI Docker Image
-[![GitHub Repo](https://img.shields.io/badge/GitHub-jimlee2048%2Fcomfyui--docker-blue?logo=github)](https://github.com/jimlee2048/comfyui-docker)
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-jimlee2048%2Fcomfyui--docker-blue?logo=docker)](https://hub.docker.com/r/jimlee2048/comfyui-docker)
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/jimlee2048/comfyui-docker/build-publish.yml)](https://github.com/jimlee2048/comfyui-docker/actions/workflows/build-publish.yml)
-[![Docker Image Version (tag latest)](https://img.shields.io/docker/v/jimlee2048/comfyui-docker/latest?label=latest)](https://hub.docker.com/r/jimlee2048/comfyui-docker)
-[![Docker Pulls](https://img.shields.io/docker/pulls/jimlee2048/comfyui-docker)](https://hub.docker.com/r/jimlee2048/comfyui-docker)
 
-A Customizable [ComfyUI](https://github.com/comfyanonymous/ComfyUI) docker image with automatic environment setup.
+## End of life
 
-⚠️ **Note**: This image is designed for personal use with GUI access, not for production server deployments.
+- **Maintenance has ended.** Automated builds, bug fixes, and security updates have stopped.
+- **Existing images remain available** on [Docker Hub](https://hub.docker.com/r/jimlee2048/comfyui-docker). The `latest` and `nightly` tags are frozen.
 
-## Features
-- Ready-to-use Python environment with common ML packages: `nunchaku`, `sageattention2++`,`sageattn3`, `xformers`, `transformers`, `onnxruntime`, `opencv-python`, etc.
-  - See [Dockerfile](Dockerfile.cuda) for complete details
-- Automated management of custom nodes & models:
-  - Configuration-driven setup during startup
-  - Pre/Post initialization script hooks (supports `.py`, `.sh`, `.bat`, `.ps1`)
-  - Multiple config files support, with optional regex-based filter for flexible updates
-- Built-in [aria2](https://github.com/aria2/aria2) for accelerated large model files downloads
-- Use [cm-cli](https://github.com/ltdrdata/ComfyUI-Manager/blob/main/docs/en/cm-cli.md) to install custom nodes.
-- Support install custom nodes from [Comfy Registry](https://registry.comfy.org/)
-- Optional optimizations for users in the Chinese Mainland (mirrors for pip/Hugging Face/Civitai)
+### Build your own image
 
-## Available Image Tags
+Use [ComfyUI Docker Helper](https://github.com/jimlee2048/comfyui-docker-helper) (`cdh`) to build a CUDA image with your choice of ComfyUI version, dependencies, and custom nodes.
 
-| Image Tag           | Compute Platform                                                                                            | PyTorch Version                                                                                      | Python Version                                                                                    | ComfyUI Version                                                                                                                                                           | Note                                                                      |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `latest` / `vX.Y.Z` | [![CUDA](https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia)](https://hub.docker.com/r/nvidia/cuda/) | [![PyTorch](https://img.shields.io/badge/PyTorch-2.11-EE4C2C?logo=pytorch)](https://pytorch.org/)     | [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python)](https://www.python.org/) | [![ComfyUI Release](https://img.shields.io/github/v/release/comfyanonymous/ComfyUI?label=release&logo=github)](https://github.com/comfyanonymous/ComfyUI/releases/latest) | Recommend                                                                 |
-| `nightly`           | [![CUDA](https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia)](https://hub.docker.com/r/nvidia/cuda/) | [![PyTorch](https://img.shields.io/badge/PyTorch-2.11-EE4C2C?logo=pytorch)](https://pytorch.org/)     | [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python)](https://www.python.org/) | [![ComfyUI Nightly](https://img.shields.io/github/last-commit/comfyanonymous/ComfyUI?label=nightly&logo=github)](https://github.com/comfyanonymous/ComfyUI/tree/master)   |                                                                           |
+**Quick start** · [English](https://github.com/jimlee2048/comfyui-docker-helper#quick-start) · [简体中文](https://github.com/jimlee2048/comfyui-docker-helper/blob/main/README.zh-CN.md#快速开始)
 
-## Environment Variables
-| Variable            | Description                                                                                                                                                       | Default                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| INIT_NODE           | Enable automatic installs/removes of custom nodes at startup                                                                                                      | true                                                                       |
-| UPDATE_NODE         | Enable automatic updates of custom nodes at startup                                                                                                               | false                                                                      |
-| INIT_MODEL          | Enable automatic downloads/removes of models at startup                                                                                                           | true                                                                       |
-| BOOT_CONFIG_INCLUDE | Regex pattern for including boot config files.                                                                                                                    |                                                                            |
-| BOOT_CONFIG_EXCLUDE | Regex pattern for excluding boot config files.                                                                                                                    |                                                                            |
-| COMFYUI_EXTRA_ARGS  | Additional ComfyUI launch arguments.                                                                                                                              |                                                                            |
-| HF_API_TOKEN        | [Hugging Face access token](https://huggingface.co/settings/tokens) for downloading access restricted models.                                                     |                                                                            |
-| CIVITAI_API_TOKEN   | [Civitai API token](https://education.civitai.com/civitais-guide-to-downloading-via-api/#how-do-i-download-via-the-api) for downloading access restricted models. |                                                                            |
-| CN_NETWORK          | Enable network optimization for Chinese Mainland users. Changes default HF/Civitai endpoints.                                                                     | false                                                                      |
-| HF_ENDPOINT         | Override the Hugging Face download endpoint.                                                                                                                      | `https://huggingface.co` (or `https://hf-mirror.com` if CN_NETWORK=`true`) |
-| CIVITAI_ENDPOINT    | Override the Civitai download endpoint.                                                                                                                           | `https://civitai.com` (or `https://civitai.work` if CN_NETWORK=`true`)     |
+`cdh` is in early development and uses a different configuration format. Back up your data and test the new image before switching.
 
-## Quick Start
-1. Clone this repository, mount `docker/` as working directory:
-    ```bash
-    git clone https://github.com/jimlee2048/comfyui-docker
-    cd comfyui-docker/docker
-    ```
+---
 
-2. Create and configure `docker/.env` file base on example:
-    ```bash
-    cp example.env .env
-    ```
-    see [docker/example.env](https://github.com/jimlee2048/comfyui-docker/blob/main/docker/example.env) for more details.
+## Legacy documentation
 
-3. (Optional) Set up automatic node/model management:
-    - Set `INIT_NODE=true`  or/and `INIT_MODEL=true` in `docker/.env`
-    - Create your boot config in `docker/config/`
-    see [docker/config/example.toml](https://github.com/jimlee2048/comfyui-docker/blob/main/docker/config/example.toml) for more details.
+These instructions apply only to the prebuilt [`jimlee2048/comfyui-docker`](https://hub.docker.com/r/jimlee2048/comfyui-docker) images. They were designed for personal use with the ComfyUI web interface. Avoid using them on production servers.
 
-4. Create and configure `docker/compose.yml` file base on example:
-    ```bash
-    cp compose.example.yml compose.yml
-    ```
-    see [docker/compose.example.yml](https://github.com/jimlee2048/comfyui-docker/blob/main/docker/compose.example.yml) for more details.
+### Features
 
-5. Launch ComfyUI:
-    - Run in foreground to see logs, recommended for first run.
-      ```bash
-      docker compose up
-      ```
-    - Or in background as services.
-      ```bash
-      docker compose up -d
-      ```
-    First run may take longer due to node installation and model downloads. 
+- CUDA environment with PyTorch, Nunchaku, SageAttention, xFormers, and other [preinstalled packages](https://github.com/jimlee2048/comfyui-docker/blob/main/Dockerfile.cuda).
+- Startup configuration for custom nodes and models, with script hooks and file filters.
+- Support for Git and Comfy Registry nodes, aria2 downloads, and optional mirrors for mainland China.
 
-6. Access ComfyUI at `http://localhost:8188`
+### Image tags
 
-7. To stop:
-    ```bash
-    docker compose down
-    ```
+| [Tag](https://hub.docker.com/r/jimlee2048/comfyui-docker/tags) | Contents |
+| --- | --- |
+| `vX.Y.Z` | A specific ComfyUI release |
+| `latest` | The last successful release build |
+| `nightly` | The last successful build from the ComfyUI development branch |
 
-## Updates & Maintenance
+### Environment variables
 
-### Configuration Changes
-When modifying boot config or environment variables, do not use ComfyUI Manager's restart function on the web interface.
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `INIT_NODE` | Install or remove custom nodes at startup | `true` |
+| `UPDATE_NODE` | Update custom nodes at startup | `false` |
+| `INIT_MODEL` | Download or remove models at startup | `true` |
+| `BOOT_CONFIG_INCLUDE` | Regex for boot config files to include | Unset |
+| `BOOT_CONFIG_EXCLUDE` | Regex for boot config files to exclude | Unset |
+| `COMFYUI_EXTRA_ARGS` | Additional ComfyUI launch arguments | Unset |
+| `HF_API_TOKEN` | [Hugging Face token](https://huggingface.co/settings/tokens) for restricted models | Unset |
+| `CIVITAI_API_TOKEN` | Civitai token for restricted models | Unset |
+| `CN_NETWORK` | Use mirror endpoints for mainland China | `false` |
+| `HF_ENDPOINT` | Hugging Face endpoint | `https://huggingface.co` or `https://hf-mirror.com` with `CN_NETWORK=true` |
+| `CIVITAI_ENDPOINT` | Civitai endpoint | `https://civitai.com` or `https://civitai.work` with `CN_NETWORK=true` |
 
-Instead, restart the container to apply changes:
+### Run a legacy image
+
+1. Clone the [legacy repository](https://github.com/jimlee2048/comfyui-docker) and enter the Compose directory.
+
+   ```bash
+   git clone https://github.com/jimlee2048/comfyui-docker
+   cd comfyui-docker/docker
+   ```
+
+2. Copy the [environment](https://github.com/jimlee2048/comfyui-docker/blob/main/docker/example.env) and [Compose](https://github.com/jimlee2048/comfyui-docker/blob/main/docker/compose.example.yml) examples. Review the settings and volume mounts before starting.
+
+   ```bash
+   cp example.env .env
+   cp compose.example.yml compose.yml
+   ```
+
+3. Optionally, configure nodes and models in `config/`. Use [example.toml](https://github.com/jimlee2048/comfyui-docker/blob/main/docker/config/example.toml) as a template. The sample `.env` excludes files with `example` or `debug` in their names.
+
+4. Start ComfyUI and open [http://localhost:8188](http://localhost:8188) once startup finishes. The first run may take longer while nodes and models download.
+
+   ```bash
+   docker compose up
+   ```
+
+   Use `docker compose up -d` to run in the background and `docker compose down` to stop.
+
+### Apply configuration changes
+
+After editing boot configs or environment variables, recreate the container from the Compose directory. Restarting ComfyUI from the web interface skips the container startup scripts.
+
 ```bash
 docker compose down
 docker compose up -d
 ```
-
-### ComfyUI Updates
-- Option 1: Use ComfyUI Manager in the web interface
-
-- Option 2: Pull latest image:
-  ```bash
-  docker compose pull
-  docker compose down
-  docker compose up -d
-  ```
-
-## TODO
-- [ ] ROCm version for AMD GPU
-- [ ] XPU version for Intel GPU
